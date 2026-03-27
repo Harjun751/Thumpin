@@ -123,12 +123,12 @@
 **Estimated Size**: ~500 lines
 
 ### Included Subtasks
-- [ ] T017 Implement WebSocket connection handler (connect to room, disconnect, connection tracking)
-- [ ] T018 Implement client→server message parsing and dispatch (pause, resume, skip, queue_add, queue_remove, queue_reorder, track_ended)
-- [ ] T019 Implement server→client broadcasting (room_state on join, playback_command, track_changed, queue_updated, error)
-- [ ] T020 Implement playback sync logic (position tracking, mid-track join sync, drift calculation)
-- [ ] T021 Implement pre-caching (extract next track URL when current track starts, send prefetch message)
-- [ ] T022 Implement track failure handling (notify all users via error message, auto-advance to next track)
+- [x] T017 Implement WebSocket connection handler (connect to room, disconnect, connection tracking)
+- [x] T018 Implement client→server message parsing and dispatch (pause, resume, skip, queue_add, queue_remove, queue_reorder, track_ended)
+- [x] T019 Implement server→client broadcasting (room_state on join, playback_command, track_changed, queue_updated, error)
+- [x] T020 Implement playback sync logic (position tracking, mid-track join sync, drift calculation)
+- [x] T021 Implement pre-caching (extract next track URL when current track starts, send prefetch message)
+- [x] T022 Implement track failure handling (notify all users via error message, auto-advance to next track)
 
 ### Implementation Notes
 - WebSocket endpoint: `ws://{host}/ws/{room_id}`
