@@ -278,12 +278,12 @@
 **Estimated Size**: ~350 lines
 
 ### Included Subtasks
-- [ ] T042 Build Search tab content layout (search bar at top, scrollable results below)
-- [ ] T043 Build SearchBar component (text input with search icon, matching Figma styling)
-- [ ] T044 Build TrackInfoSearchVariant component (thumbnail, title, album, artist, source name, source logo, green add button)
-- [ ] T045 Implement search API call (GET `/api/search?q={query}`) and results display
-- [ ] T046 Implement add-to-queue functionality (click add → send queue_add via WebSocket)
-- [ ] T047 Handle empty results state and search error display
+- [x] T042 Build Search tab content layout (search bar at top, scrollable results below)
+- [x] T043 Build SearchBar component (text input with search icon, matching Figma styling)
+- [x] T044 Build TrackInfoSearchVariant component (thumbnail, title, album, artist, source name, source logo, green add button)
+- [x] T045 Implement search API call (GET `/api/search?q={query}`) and results display
+- [x] T046 Implement add-to-queue functionality (click add → send queue_add via WebSocket)
+- [x] T047 Handle empty results state and search error display
 
 ### Implementation Notes
 - Search bar: Full width within tab panel, placeholder "Enter Search Term Here", search icon (magnifying glass) on right
