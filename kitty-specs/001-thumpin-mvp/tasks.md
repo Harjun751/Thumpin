@@ -201,13 +201,13 @@
 **Estimated Size**: ~500 lines
 
 ### Included Subtasks
-- [ ] T030 Build MusicRoom.vue page layout matching Figma (header with room ID, main content area, bottom now-playing bar)
-- [ ] T031 Build AlbumArtDisplay component (500×500px, drop shadow, white border)
-- [ ] T032 Build TrackInfo component (track title, artist - album below art)
-- [ ] T033 Build NowPlayingControls component (bottom bar: compact track info, progress bar, play/pause button, skip button)
-- [ ] T034 Build ProgressBar component (shows current position / duration)
-- [ ] T035 Implement useWebSocket composable (connect to room, handle messages, expose reactive state)
-- [ ] T036 Implement useAudio composable (HTML5 Audio element, sync with server commands, preload next track)
+- [x] T030 Build MusicRoom.vue page layout matching Figma (header with room ID, main content area, bottom now-playing bar)
+- [x] T031 Build AlbumArtDisplay component (500×500px, drop shadow, white border)
+- [x] T032 Build TrackInfo component (track title, artist - album below art)
+- [x] T033 Build NowPlayingControls component (bottom bar: compact track info, progress bar, play/pause button, skip button)
+- [x] T034 Build ProgressBar component (shows current position / duration)
+- [x] T035 Implement useWebSocket composable (connect to room, handle messages, expose reactive state)
+- [x] T036 Implement useAudio composable (HTML5 Audio element, sync with server commands, preload next track)
 
 ### Implementation Notes
 - Room header: White background, shows Thumpin' logo left + "Room ID: {{ room_id }}" top right
