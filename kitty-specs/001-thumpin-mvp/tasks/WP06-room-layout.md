@@ -17,7 +17,7 @@ subtasks:
 - T036
 phase: Phase 2 - User Stories
 assignee: ''
-agent: ''
+agent: "claude-wp06"
 shell_pid: "75460"
 review_status: ''
 reviewed_by: ''
@@ -330,3 +330,4 @@ requirement_refs:
 ## Activity Log
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
+- 2026-03-27T04:04:48Z – claude-wp06 – shell_pid=75460 – lane=doing – Assigned agent via workflow command
