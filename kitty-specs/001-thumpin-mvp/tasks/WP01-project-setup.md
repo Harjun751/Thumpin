@@ -1,7 +1,7 @@
 ---
 work_package_id: WP01
 title: Project Setup & Docker Infrastructure
-lane: "for_review"
+lane: "doing"
 dependencies: []
 base_branch: main
 base_commit: 7d4e1b0abff122b7ff16f1e7d5734f8eb775577f
@@ -16,7 +16,7 @@ subtasks:
 phase: Phase 0 - Setup
 assignee: ''
 agent: "claude-opus-4-6"
-shell_pid: "61388"
+shell_pid: "65545"
 review_status: ''
 reviewed_by: ''
 history:
@@ -258,3 +258,4 @@ Use language identifiers in code blocks: ```python, ```bash
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T02:53:48Z – claude-opus-4-6 – shell_pid=61388 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T02:56:53Z – claude-opus-4-6 – shell_pid=61388 – lane=for_review – Ready for review: monorepo skeleton, FastAPI + Vue 3 setup, Docker infrastructure, nginx WebSocket proxy, logging to console+file
+- 2026-03-27T03:34:38Z – claude-opus-4-6 – shell_pid=65545 – lane=doing – Started review via workflow command
