@@ -1,7 +1,7 @@
 ---
 work_package_id: WP06
 title: Frontend — Room Layout, Album Art & Now Playing Controls
-lane: "planned"
+lane: "for_review"
 dependencies:
 - WP04
 base_branch: 001-thumpin-mvp-WP04
@@ -380,3 +380,4 @@ This ensures the ended listener is always present regardless of which element be
 - 2026-03-27T04:37:55Z – claude-wp06 – shell_pid=75460 – lane=for_review – Ready for review: Room layout with album art, track info, now playing bar with progress, WebSocket and audio composables, MusicRoom page with tab stubs for WP07/WP08
 - 2026-03-27T04:37:58Z – claude – shell_pid=82135 – lane=doing – Started review via workflow command
 - 2026-03-27T04:39:49Z – claude – shell_pid=82135 – lane=planned – Moved to planned
+- 2026-03-27T04:40:09Z – claude – shell_pid=82135 – lane=for_review – Fixed: prefetch element now uses _createAudio() to preserve ended listener through swap
