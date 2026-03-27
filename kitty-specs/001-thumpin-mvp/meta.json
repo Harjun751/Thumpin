@@ -1,11 +1,25 @@
 {
+  "accept_commit": null,
+  "acceptance_history": [
+    {
+      "accepted_at": "2026-03-27T07:06:06Z",
+      "accepted_by": "arjun",
+      "accepted_from_commit": "2965ccfc9d64fdc7be9748ca2aa09baa4f941e4f",
+      "branch": "main",
+      "mode": "local"
+    }
+  ],
+  "acceptance_mode": "local",
+  "accepted_at": "2026-03-27T07:06:06Z",
+  "accepted_by": "arjun",
+  "accepted_from_commit": "2965ccfc9d64fdc7be9748ca2aa09baa4f941e4f",
+  "created_at": "2026-03-27T02:24:09.857723+00:00",
   "feature_number": "001",
-  "slug": "001-thumpin-mvp",
   "feature_slug": "001-thumpin-mvp",
   "friendly_name": "Thumpin' MVP",
   "mission": "software-dev",
-  "target_branch": "main",
-  "created_at": "2026-03-27T02:24:09.857723+00:00",
+  "slug": "001-thumpin-mvp",
   "source_description": "Self-hosted multi-user web app for listening to music together with a shared queue, public rooms, and YouTube/SoundCloud connectors.",
+  "target_branch": "main",
   "vcs": "git"
 }
