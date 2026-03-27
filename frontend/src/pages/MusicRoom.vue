@@ -34,9 +34,14 @@
         </div>
 
         <div class="tab-content">
-          <!-- Slots filled by WP07 (queue) and WP08 (search) -->
-          <slot v-if="activeTab === 'queue'" name="queue" />
-          <slot v-else-if="activeTab === 'search'" name="search" />
+          <QueueTab
+            v-if="activeTab === 'queue'"
+            :queue="queue"
+            @remove="handleQueueRemove"
+            @reorder="handleQueueReorder"
+          />
+          <!-- Search tab filled by WP08 -->
+          <div v-else-if="activeTab === 'search'" class="coming-soon"><p>Coming Soon</p></div>
           <div v-else class="coming-soon"><p>Coming Soon</p></div>
         </div>
       </div>
@@ -67,6 +72,7 @@ import AppHeader from '@/components/AppHeader.vue'
 import AlbumArtDisplay from '@/components/AlbumArtDisplay.vue'
 import TrackInfo from '@/components/TrackInfo.vue'
 import NowPlayingControls from '@/components/NowPlayingControls.vue'
+import QueueTab from '@/components/QueueTab.vue'
 import { useWebSocket } from '@/composables/useWebSocket'
 import { useAudio } from '@/composables/useAudio'
 
@@ -133,6 +139,8 @@ ws.setPrefetchCallback((_trackId, streamUrl) => {
 function handlePause() { ws.sendPause() }
 function handleResume() { ws.sendResume() }
 function handleSkip() { ws.sendSkip() }
+function handleQueueRemove(trackId: string) { ws.sendQueueRemove(trackId) }
+function handleQueueReorder(trackId: string, newIndex: number) { ws.sendQueueReorder(trackId, newIndex) }
 
 // ---- Lifecycle ----
 
