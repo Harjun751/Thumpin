@@ -54,11 +54,11 @@
 **Estimated Size**: ~350 lines
 
 ### Included Subtasks
-- [ ] T007 Create Pydantic models (Room, Track, PlaybackState, TrackSearchResult, StreamInfo)
-- [ ] T008 Implement RoomManager service (create room, get room, remove room, list rooms)
-- [ ] T009 Implement room ID generation (short, shareable IDs)
-- [ ] T010 Implement room cleanup logic (remove rooms when all users disconnect)
-- [ ] T011 Create REST endpoints: POST `/api/rooms`, GET `/api/rooms/{room_id}`
+- [x] T007 Create Pydantic models (Room, Track, PlaybackState, TrackSearchResult, StreamInfo)
+- [x] T008 Implement RoomManager service (create room, get room, remove room, list rooms)
+- [x] T009 Implement room ID generation (short, shareable IDs)
+- [x] T010 Implement room cleanup logic (remove rooms when all users disconnect)
+- [x] T011 Create REST endpoints: POST `/api/rooms`, GET `/api/rooms/{room_id}`
 
 ### Implementation Notes
 - RoomManager is a singleton holding `dict[str, Room]`
