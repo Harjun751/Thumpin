@@ -1,0 +1,23 @@
+# Design
+Design files are located in the `./design/` folder
+
+Designs are prefixed by "component", "page", or "example page"
+- Component designs
+	- Should map cleanly to Vue components.
+		- However, if management of code is greatly simplified with using lesser components, it's ok to merge. This is still **strongly discouraged**.
+- Page designs
+	- Orchestrates various components into the _layout_ that the user should see during use
+- Example page designs
+	- Builds on top of page designs - shows *what exactly* the user should see during use, without template text.
+	- Should be used to verify implemented designs
+
+## How to use the designs
+Each component/page/example page has a corresponding .json AND .png file. The .json file contains exported data of each design. This should be your key document in informing the implementation design. Additionally, .pngs are present. These should help you visually check if your implementation matches the design.
+
+There are .json files intended to help you achieve the design, along with .pngs of the designs themselves.
+
+Fonts used:
+- Sarpanch (Black weight), for the stylized text in logo and some other places
+- Inter (Regular/Bold), for body text and some other labels
+
+Background uses a transparent image for texture - in `./design/background.png` 
