@@ -13,7 +13,7 @@
         />
       </div>
 
-      <!-- Right: tab panel (content filled by WP07/WP08) -->
+      <!-- Right: tab panel -->
       <div class="tab-panel">
         <div class="tab-header">
           <button
@@ -34,13 +34,17 @@
         </div>
 
         <div class="tab-content">
-          <!-- Queue tab filled by WP07 -->
-          <div v-if="activeTab === 'queue'" class="coming-soon"><p>Coming Soon</p></div>
+          <QueueTab
+            v-if="activeTab === 'queue'"
+            :queue="queue"
+            @remove="handleQueueRemove"
+            @reorder="handleQueueReorder"
+          />
           <SearchTab
             v-else-if="activeTab === 'search'"
             @add="handleSearchAdd"
           />
-          <div v-else class="coming-soon"><p>Coming Soon</p></div>
+          <UsersTab v-else />
         </div>
       </div>
     </main>
@@ -59,30 +63,47 @@
       <div class="autoplay-prompt"><p>Click to start listening</p></div>
     </div>
 
-    <!-- Connection error banner -->
-    <div v-if="wsError" class="ws-error">{{ wsError }}</div>
+    <!-- Error/status notifications -->
+    <ErrorNotification :message="notificationMessage" @dismissed="notificationMessage = null" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import AlbumArtDisplay from '@/components/AlbumArtDisplay.vue'
 import TrackInfo from '@/components/TrackInfo.vue'
 import NowPlayingControls from '@/components/NowPlayingControls.vue'
+import QueueTab from '@/components/QueueTab.vue'
 import SearchTab from '@/components/SearchTab.vue'
+import UsersTab from '@/components/UsersTab.vue'
+import ErrorNotification from '@/components/ErrorNotification.vue'
 import { useWebSocket } from '@/composables/useWebSocket'
 import { useAudio } from '@/composables/useAudio'
 import type { SearchResult } from '@/types'
 
 const props = defineProps<{ id: string }>()
+const router = useRouter()
 
 const activeTab = ref<'queue' | 'search' | 'users'>('queue')
+const notificationMessage = ref<string | null>(null)
 
 // ---- WebSocket ----
 
 const ws = useWebSocket(props.id)
 const { currentTrack, queue, isPlaying, positionMs, error: wsError } = ws
+
+ws.setRoomNotFoundCallback(() => {
+  router.replace({ path: '/', query: { error: 'not_found' } })
+})
+
+// Forward WS errors and reconnect status to notification system
+watch(wsError, (msg) => {
+  if (msg) {
+    notificationMessage.value = msg
+  }
+})
 
 // ---- Audio ----
 
@@ -138,6 +159,8 @@ ws.setPrefetchCallback((_trackId, streamUrl) => {
 function handlePause() { ws.sendPause() }
 function handleResume() { ws.sendResume() }
 function handleSkip() { ws.sendSkip() }
+function handleQueueRemove(trackId: string) { ws.sendQueueRemove(trackId) }
+function handleQueueReorder(trackId: string, newIndex: number) { ws.sendQueueReorder(trackId, newIndex) }
 
 function handleSearchAdd(result: SearchResult) {
   ws.sendQueueAdd({
@@ -287,22 +310,5 @@ onUnmounted(() => {
   font-size: 28px;
   padding: 32px 64px;
   border-radius: 8px;
-}
-
-/* ---- WS error toast ---- */
-
-.ws-error {
-  position: fixed;
-  top: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #1a0a2a;
-  color: #f87171;
-  border: 1px solid #f87171;
-  border-radius: 6px;
-  padding: 10px 20px;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  z-index: 150;
 }
 </style>
