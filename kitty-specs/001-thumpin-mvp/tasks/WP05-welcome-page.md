@@ -1,8 +1,11 @@
 ---
 work_package_id: WP05
 title: Frontend — Welcome Page
-lane: planned
+lane: "doing"
 dependencies: [WP01]
+base_branch: 001-thumpin-mvp-WP01
+base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
+created_at: '2026-03-27T03:58:53.350168+00:00'
 subtasks:
 - T023
 - T024
@@ -14,7 +17,7 @@ subtasks:
 phase: Phase 2 - User Stories
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "73648"
 review_status: ''
 reviewed_by: ''
 history:
