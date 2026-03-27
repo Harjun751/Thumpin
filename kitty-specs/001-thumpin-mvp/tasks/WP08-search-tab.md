@@ -1,7 +1,7 @@
 ---
 work_package_id: WP08
 title: Frontend — Search Tab
-lane: "for_review"
+lane: "doing"
 dependencies: [WP06]
 base_branch: 001-thumpin-mvp-WP06
 base_commit: 0363ad4322f82de5264a01267ac7a578ae9599ef
@@ -15,8 +15,8 @@ subtasks:
 - T047
 phase: Phase 2 - User Stories
 assignee: ''
-agent: "claude-wp08"
-shell_pid: "88100"
+agent: "claude"
+shell_pid: "97046"
 review_status: ''
 reviewed_by: ''
 history:
@@ -218,3 +218,4 @@ requirement_refs:
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T04:45:25Z – claude-wp08 – shell_pid=88100 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T05:11:39Z – claude-wp08 – shell_pid=88100 – lane=for_review – Ready for review: SearchBar, TrackInfoSearchVariant, SearchTab with 5 states, wired into MusicRoom
+- 2026-03-27T05:12:22Z – claude – shell_pid=97046 – lane=doing – Started review via workflow command
