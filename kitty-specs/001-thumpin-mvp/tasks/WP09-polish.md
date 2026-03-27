@@ -1,7 +1,7 @@
 ---
 work_package_id: WP09
 title: Frontend — Users Tab, Error Handling & Polish
-lane: "doing"
+lane: "done"
 dependencies:
 - WP07
 base_branch: 001-thumpin-mvp-WP07
@@ -17,8 +17,8 @@ phase: Phase 3 - Polish
 assignee: ''
 agent: "claude"
 shell_pid: "99892"
-review_status: ''
-reviewed_by: ''
+review_status: "approved"
+reviewed_by: "Harjun751"
 history:
 - timestamp: '2026-03-27T02:41:36Z'
   lane: planned
@@ -194,3 +194,4 @@ requirement_refs:
 - 2026-03-27T05:16:19Z – claude – shell_pid=99010 – lane=doing – Started review via workflow command
 - 2026-03-27T05:17:22Z – claude – shell_pid=99010 – lane=for_review – Fixed: wasReconnect captured before reset so Reconnected! notification correctly fires
 - 2026-03-27T05:17:26Z – claude – shell_pid=99892 – lane=doing – Started review via workflow command
+- 2026-03-27T05:17:30Z – claude – shell_pid=99892 – lane=done – Review passed: UsersTab coming soon, ErrorNotification with stacked toasts and TransitionGroup, WS reconnection backoff correct, room-not-found redirect via 4004 close code. Fixed wasReconnect capture order.
