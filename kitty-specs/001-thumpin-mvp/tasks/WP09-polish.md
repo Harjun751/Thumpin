@@ -1,9 +1,12 @@
 ---
 work_package_id: WP09
 title: Frontend — Users Tab, Error Handling & Polish
-lane: planned
+lane: "doing"
 dependencies:
 - WP07
+base_branch: 001-thumpin-mvp-WP07
+base_commit: e78404e44562d0978be6eef7df3ef434314ef57b
+created_at: '2026-03-27T05:13:25.024435+00:00'
 subtasks:
 - T048
 - T049
@@ -13,7 +16,7 @@ subtasks:
 phase: Phase 3 - Polish
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "97710"
 review_status: ''
 reviewed_by: ''
 history:
