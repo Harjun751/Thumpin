@@ -1,7 +1,7 @@
 ---
 work_package_id: WP06
 title: Frontend — Room Layout, Album Art & Now Playing Controls
-lane: "doing"
+lane: "for_review"
 dependencies:
 - WP04
 base_branch: 001-thumpin-mvp-WP04
@@ -331,3 +331,4 @@ requirement_refs:
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T04:04:48Z – claude-wp06 – shell_pid=75460 – lane=doing – Assigned agent via workflow command
+- 2026-03-27T04:37:55Z – claude-wp06 – shell_pid=75460 – lane=for_review – Ready for review: Room layout with album art, track info, now playing bar with progress, WebSocket and audio composables, MusicRoom page with tab stubs for WP07/WP08
