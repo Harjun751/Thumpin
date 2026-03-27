@@ -14,7 +14,7 @@ subtasks:
 - T011
 phase: Phase 1 - Foundation
 assignee: ''
-agent: ''
+agent: "claude-opus-4-6"
 shell_pid: "65968"
 review_status: ''
 reviewed_by: ''
@@ -222,3 +222,4 @@ requirement_refs:
 ## Activity Log
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
+- 2026-03-27T03:36:05Z – claude-opus-4-6 – shell_pid=65968 – lane=doing – Assigned agent via workflow command
