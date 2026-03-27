@@ -1,7 +1,7 @@
 ---
 work_package_id: WP07
 title: Frontend — Queue Tab
-lane: "doing"
+lane: "done"
 dependencies: [WP06]
 base_branch: 001-thumpin-mvp-WP06
 base_commit: 0363ad4322f82de5264a01267ac7a578ae9599ef
@@ -16,8 +16,8 @@ phase: Phase 2 - User Stories
 assignee: ''
 agent: "claude"
 shell_pid: "96721"
-review_status: ''
-reviewed_by: ''
+review_status: "approved"
+reviewed_by: "Harjun751"
 history:
 - timestamp: '2026-03-27T02:41:36Z'
   lane: planned
@@ -168,3 +168,4 @@ requirement_refs:
 - 2026-03-27T04:40:25Z – claude-wp07 – shell_pid=83152 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T04:45:22Z – claude-wp07 – shell_pid=83152 – lane=for_review – Ready for review: QueueTab with TrackInfoQueueVariant, remove + up/down reorder, wired into MusicRoom
 - 2026-03-27T05:11:43Z – claude – shell_pid=96721 – lane=doing – Started review via workflow command
+- 2026-03-27T05:12:19Z – claude – shell_pid=96721 – lane=done – Review passed: TrackInfoQueueVariant matches Figma (31x33 remove btn, 70px rows, #830202 bg), QueueTab empty state + clamped reorder, correctly wired into MusicRoom
