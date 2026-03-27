@@ -1,8 +1,11 @@
 ---
 work_package_id: WP08
 title: Frontend — Search Tab
-lane: planned
+lane: "doing"
 dependencies: [WP06]
+base_branch: 001-thumpin-mvp-WP06
+base_commit: 0363ad4322f82de5264a01267ac7a578ae9599ef
+created_at: '2026-03-27T04:45:25.453577+00:00'
 subtasks:
 - T042
 - T043
@@ -13,7 +16,7 @@ subtasks:
 phase: Phase 2 - User Stories
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "88100"
 review_status: ''
 reviewed_by: ''
 history:
