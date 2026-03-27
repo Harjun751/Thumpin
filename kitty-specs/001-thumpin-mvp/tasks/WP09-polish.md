@@ -1,7 +1,7 @@
 ---
 work_package_id: WP09
 title: Frontend — Users Tab, Error Handling & Polish
-lane: "doing"
+lane: "for_review"
 dependencies:
 - WP07
 base_branch: 001-thumpin-mvp-WP07
@@ -190,3 +190,4 @@ requirement_refs:
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T05:13:25Z – claude-wp09 – shell_pid=97710 – lane=doing – Assigned agent via workflow command
+- 2026-03-27T05:16:16Z – claude-wp09 – shell_pid=97710 – lane=for_review – Ready for review: UsersTab, ErrorNotification toasts, WS reconnection with backoff, room-not-found redirect, visual fidelity reviewed
