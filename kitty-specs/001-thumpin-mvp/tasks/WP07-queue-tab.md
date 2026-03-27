@@ -1,7 +1,7 @@
 ---
 work_package_id: WP07
 title: Frontend — Queue Tab
-lane: "doing"
+lane: "for_review"
 dependencies: [WP06]
 base_branch: 001-thumpin-mvp-WP06
 base_commit: 0363ad4322f82de5264a01267ac7a578ae9599ef
@@ -166,3 +166,4 @@ requirement_refs:
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T04:40:25Z – claude-wp07 – shell_pid=83152 – lane=doing – Assigned agent via workflow command
+- 2026-03-27T04:45:22Z – claude-wp07 – shell_pid=83152 – lane=for_review – Ready for review: QueueTab with TrackInfoQueueVariant, remove + up/down reorder, wired into MusicRoom
