@@ -1,9 +1,12 @@
 ---
 work_package_id: WP04
 title: WebSocket & Playback Sync Engine
-lane: planned
+lane: "doing"
 dependencies:
 - WP02
+base_branch: 001-thumpin-mvp-WP02
+base_commit: f307bc0e4ba0175e70c9b0e4e973b8baad0ba636
+created_at: '2026-03-27T03:51:35.965422+00:00'
 subtasks:
 - T017
 - T018
@@ -14,7 +17,7 @@ subtasks:
 phase: Phase 1 - Foundation
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "71471"
 review_status: ''
 reviewed_by: ''
 history:
