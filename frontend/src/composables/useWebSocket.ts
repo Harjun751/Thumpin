@@ -1,8 +1,13 @@
 import { ref } from 'vue'
 import type { Track } from '@/types'
 
+const RECONNECT_DELAYS_MS = [1000, 2000, 4000, 8000, 16000, 30000]
+const MAX_RECONNECT_ATTEMPTS = 20
+const RECONNECT_JITTER_MS = 1000
+
 export function useWebSocket(roomId: string) {
   const connected = ref(false)
+  const reconnecting = ref(false)
   const currentTrack = ref<Track | null>(null)
   const queue = ref<Track[]>([])
   const isPlaying = ref(false)
@@ -14,24 +19,77 @@ export function useWebSocket(roomId: string) {
   let onPrefetch: ((trackId: string, streamUrl: string) => void) | null = null
 
   let ws: WebSocket | null = null
+  let reconnectAttempts = 0
+  let reconnectTimer: ReturnType<typeof setTimeout> | null = null
+  let intentionalClose = false
+  let roomNotFound = false
 
-  function connect() {
+  // Callback for 4004 room-not-found close
+  let onRoomNotFound: (() => void) | null = null
+
+  function _clearReconnectTimer() {
+    if (reconnectTimer !== null) {
+      clearTimeout(reconnectTimer)
+      reconnectTimer = null
+    }
+  }
+
+  function _scheduleReconnect() {
+    if (intentionalClose || roomNotFound) return
+    if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
+      error.value = 'Unable to reconnect. Please refresh the page.'
+      reconnecting.value = false
+      console.error('[WS] Max reconnection attempts reached')
+      return
+    }
+
+    const baseDelay = RECONNECT_DELAYS_MS[Math.min(reconnectAttempts, RECONNECT_DELAYS_MS.length - 1)]
+    const jitter = Math.random() * RECONNECT_JITTER_MS
+    const delay = baseDelay + jitter
+
+    reconnecting.value = true
+    console.log(`[WS] Reconnecting in ${Math.round(delay)}ms (attempt ${reconnectAttempts + 1}/${MAX_RECONNECT_ATTEMPTS})`)
+
+    reconnectTimer = setTimeout(() => {
+      reconnectAttempts++
+      _openConnection()
+    }, delay)
+  }
+
+  function _openConnection() {
     const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
     ws = new WebSocket(`${protocol}//${location.host}/ws/${roomId}`)
 
     ws.onopen = () => {
       connected.value = true
+      reconnecting.value = false
+      reconnectAttempts = 0
+      if (reconnectAttempts > 0) {
+        // Let MusicRoom know we reconnected so it can show a notification
+        error.value = '__reconnected__'
+      }
       console.log(`[WS] Connected to room ${roomId}`)
     }
 
-    ws.onclose = () => {
+    ws.onclose = (event) => {
       connected.value = false
-      console.log(`[WS] Disconnected from room ${roomId}`)
+      ws = null
+      console.log(`[WS] Disconnected from room ${roomId} (code=${event.code})`)
+
+      if (event.code === 4004) {
+        roomNotFound = true
+        onRoomNotFound?.()
+        return
+      }
+
+      if (!intentionalClose) {
+        error.value = 'Connection lost. Reconnecting...'
+        _scheduleReconnect()
+      }
     }
 
     ws.onerror = (event) => {
       console.error('[WS] Error', event)
-      error.value = 'WebSocket connection error'
     }
 
     ws.onmessage = (event) => {
@@ -42,6 +100,13 @@ export function useWebSocket(roomId: string) {
         console.error('[WS] Failed to parse message', err)
       }
     }
+  }
+
+  function connect() {
+    intentionalClose = false
+    roomNotFound = false
+    reconnectAttempts = 0
+    _openConnection()
   }
 
   function handleMessage(data: Record<string, unknown>) {
@@ -99,12 +164,19 @@ export function useWebSocket(roomId: string) {
   }
 
   function disconnect() {
+    intentionalClose = true
+    _clearReconnectTimer()
     ws?.close()
     ws = null
+    reconnecting.value = false
   }
 
   function setPrefetchCallback(cb: (trackId: string, streamUrl: string) => void) {
     onPrefetch = cb
+  }
+
+  function setRoomNotFoundCallback(cb: () => void) {
+    onRoomNotFound = cb
   }
 
   // Typed send helpers
@@ -136,6 +208,7 @@ export function useWebSocket(roomId: string) {
 
   return {
     connected,
+    reconnecting,
     currentTrack,
     queue,
     isPlaying,
@@ -146,6 +219,7 @@ export function useWebSocket(roomId: string) {
     disconnect,
     send,
     setPrefetchCallback,
+    setRoomNotFoundCallback,
     sendPause,
     sendResume,
     sendSkip,
