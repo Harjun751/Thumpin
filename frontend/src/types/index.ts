@@ -16,3 +16,15 @@ export interface PlaybackState {
   is_playing: boolean
   position_ms: number
 }
+
+export interface SearchResult {
+  source: 'youtube' | 'soundcloud'
+  source_id: string
+  title: string
+  artist: string
+  album: string
+  duration_ms: number
+  thumbnail_url: string
+  source_name: string
+  source_logo_url: string
+}

@@ -34,9 +34,12 @@
         </div>
 
         <div class="tab-content">
-          <!-- Slots filled by WP07 (queue) and WP08 (search) -->
-          <slot v-if="activeTab === 'queue'" name="queue" />
-          <slot v-else-if="activeTab === 'search'" name="search" />
+          <!-- Queue tab filled by WP07 -->
+          <div v-if="activeTab === 'queue'" class="coming-soon"><p>Coming Soon</p></div>
+          <SearchTab
+            v-else-if="activeTab === 'search'"
+            @add="handleSearchAdd"
+          />
           <div v-else class="coming-soon"><p>Coming Soon</p></div>
         </div>
       </div>
@@ -67,8 +70,10 @@ import AppHeader from '@/components/AppHeader.vue'
 import AlbumArtDisplay from '@/components/AlbumArtDisplay.vue'
 import TrackInfo from '@/components/TrackInfo.vue'
 import NowPlayingControls from '@/components/NowPlayingControls.vue'
+import SearchTab from '@/components/SearchTab.vue'
 import { useWebSocket } from '@/composables/useWebSocket'
 import { useAudio } from '@/composables/useAudio'
+import type { SearchResult } from '@/types'
 
 const props = defineProps<{ id: string }>()
 
@@ -133,6 +138,22 @@ ws.setPrefetchCallback((_trackId, streamUrl) => {
 function handlePause() { ws.sendPause() }
 function handleResume() { ws.sendResume() }
 function handleSkip() { ws.sendSkip() }
+
+function handleSearchAdd(result: SearchResult) {
+  ws.sendQueueAdd({
+    id: '',
+    source: result.source,
+    source_id: result.source_id,
+    title: result.title,
+    artist: result.artist,
+    album: result.album,
+    duration_ms: result.duration_ms,
+    thumbnail_url: result.thumbnail_url,
+    stream_url: null,
+    source_name: result.source_name,
+    source_logo_url: result.source_logo_url,
+  })
+}
 
 // ---- Lifecycle ----
 
