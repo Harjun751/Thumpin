@@ -95,7 +95,9 @@ export function useAudio(onEnded: () => void) {
     if (prefetchEl) {
       prefetchEl.src = ''
     }
-    prefetchEl = new Audio()
+    // Use _createAudio() so the ended listener is attached — if this element
+    // is later swapped in as audioEl, onEnded() will still fire correctly.
+    prefetchEl = _createAudio()
     prefetchEl.preload = 'auto'
     prefetchEl.src = streamUrl
     console.log('[Audio] Pre-fetching next track')
