@@ -162,13 +162,13 @@
 **Estimated Size**: ~450 lines
 
 ### Included Subtasks
-- [ ] T023 Configure Vue Router (welcome route `/`, room route `/room/:id`)
-- [ ] T024 Build WelcomePage.vue layout matching Figma design (dark background `#060223`, tiled image overlay)
-- [ ] T025 Build LogoAndText component (Thumpin' logo + "Online Jukebox" subtitle, Sarpanch font)
-- [ ] T026 Implement "Join A Room" section (heading, room ID text input, submit action)
-- [ ] T027 Implement "Create A Room" section (heading, "Public" button — purple `#c084fc`)
-- [ ] T028 Implement "What is this?" explainer section (heading + description text)
-- [ ] T029 Add error handling (invalid room ID, room not found, empty input validation)
+- [x] T023 Configure Vue Router (welcome route `/`, room route `/room/:id`)
+- [x] T024 Build WelcomePage.vue layout matching Figma design (dark background `#060223`, tiled image overlay)
+- [x] T025 Build LogoAndText component (Thumpin' logo + "Online Jukebox" subtitle, Sarpanch font)
+- [x] T026 Implement "Join A Room" section (heading, room ID text input, submit action)
+- [x] T027 Implement "Create A Room" section (heading, "Public" button — purple `#c084fc`)
+- [x] T028 Implement "What is this?" explainer section (heading + description text)
+- [x] T029 Add error handling (invalid room ID, room not found, empty input validation)
 
 ### Implementation Notes
 - Font: Sarpanch (Black weight, 900) for headings — import via Google Fonts
