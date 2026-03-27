@@ -16,7 +16,7 @@ subtasks:
 - T022
 phase: Phase 1 - Foundation
 assignee: ''
-agent: ''
+agent: "claude-wp04"
 shell_pid: "71471"
 review_status: ''
 reviewed_by: ''
@@ -320,3 +320,4 @@ requirement_refs:
 ## Activity Log
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
+- 2026-03-27T03:51:36Z – claude-wp04 – shell_pid=71471 – lane=doing – Assigned agent via workflow command
