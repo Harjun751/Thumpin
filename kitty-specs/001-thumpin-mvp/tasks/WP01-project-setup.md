@@ -15,7 +15,7 @@ subtasks:
 - T006
 phase: Phase 0 - Setup
 assignee: ''
-agent: ''
+agent: "claude-opus-4-6"
 shell_pid: "61388"
 review_status: ''
 reviewed_by: ''
@@ -256,3 +256,4 @@ Use language identifiers in code blocks: ```python, ```bash
 ## Activity Log
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
+- 2026-03-27T02:53:48Z – claude-opus-4-6 – shell_pid=61388 – lane=doing – Assigned agent via workflow command
