@@ -1,7 +1,7 @@
 ---
 work_package_id: WP05
 title: Frontend — Welcome Page
-lane: "doing"
+lane: "done"
 dependencies: [WP01]
 base_branch: 001-thumpin-mvp-WP01
 base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
@@ -18,8 +18,8 @@ phase: Phase 2 - User Stories
 assignee: ''
 agent: "claude-reviewer"
 shell_pid: "75134"
-review_status: ''
-reviewed_by: ''
+review_status: "approved"
+reviewed_by: "Harjun751"
 history:
 - timestamp: '2026-03-27T02:41:36Z'
   lane: planned
@@ -235,3 +235,4 @@ requirement_refs:
 - 2026-03-27T03:58:53Z – claude-wp05 – shell_pid=73648 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T04:02:23Z – claude-wp05 – shell_pid=73648 – lane=for_review – Ready for review: WelcomePage with exact Figma sizing (headings 70px Sarpanch 900, input 332x60 #474747, Public button 234x104 #c084fc), AppHeader with boombox SVG + logo text, api.ts service, background.png tiled texture, error handling for all states.
 - 2026-03-27T04:04:08Z – claude-reviewer – shell_pid=75134 – lane=doing – Started review via workflow command
+- 2026-03-27T04:04:44Z – claude-reviewer – shell_pid=75134 – lane=done – Review passed: WelcomePage with exact Figma dimensions (70px headings, 332x60 input, 234x104 Public button), AppHeader reusable component with boombox SVG and correct typography, api.ts service, tiled background texture at 20% opacity via ::before, full error handling including ?error query param. Design-faithful implementation.
