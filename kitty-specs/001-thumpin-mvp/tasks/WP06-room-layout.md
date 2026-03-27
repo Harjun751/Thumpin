@@ -1,7 +1,7 @@
 ---
 work_package_id: WP06
 title: Frontend — Room Layout, Album Art & Now Playing Controls
-lane: "for_review"
+lane: "doing"
 dependencies:
 - WP04
 base_branch: 001-thumpin-mvp-WP04
@@ -18,7 +18,7 @@ subtasks:
 phase: Phase 2 - User Stories
 assignee: ''
 agent: "claude"
-shell_pid: "82135"
+shell_pid: "82936"
 review_status: "has_feedback"
 reviewed_by: "Harjun751"
 review_feedback_file: "/tmp/spec-kitty-review-feedback-WP06.md"
@@ -381,3 +381,4 @@ This ensures the ended listener is always present regardless of which element be
 - 2026-03-27T04:37:58Z – claude – shell_pid=82135 – lane=doing – Started review via workflow command
 - 2026-03-27T04:39:49Z – claude – shell_pid=82135 – lane=planned – Moved to planned
 - 2026-03-27T04:40:09Z – claude – shell_pid=82135 – lane=for_review – Fixed: prefetch element now uses _createAudio() to preserve ended listener through swap
+- 2026-03-27T04:40:12Z – claude – shell_pid=82936 – lane=doing – Started review via workflow command
