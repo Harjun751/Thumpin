@@ -61,11 +61,11 @@ export function useWebSocket(roomId: string) {
     ws = new WebSocket(`${protocol}//${location.host}/ws/${roomId}`)
 
     ws.onopen = () => {
+      const wasReconnect = reconnectAttempts > 0
       connected.value = true
       reconnecting.value = false
       reconnectAttempts = 0
-      if (reconnectAttempts > 0) {
-        // Let MusicRoom know we reconnected so it can show a notification
+      if (wasReconnect) {
         error.value = '__reconnected__'
       }
       console.log(`[WS] Connected to room ${roomId}`)
