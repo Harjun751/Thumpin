@@ -1,8 +1,11 @@
 ---
 work_package_id: WP01
 title: Project Setup & Docker Infrastructure
-lane: planned
+lane: "doing"
 dependencies: []
+base_branch: main
+base_commit: 7d4e1b0abff122b7ff16f1e7d5734f8eb775577f
+created_at: '2026-03-27T02:53:47.976653+00:00'
 subtasks:
 - T001
 - T002
@@ -13,7 +16,7 @@ subtasks:
 phase: Phase 0 - Setup
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "61388"
 review_status: ''
 reviewed_by: ''
 history:
