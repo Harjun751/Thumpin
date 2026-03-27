@@ -1,7 +1,7 @@
 ---
 work_package_id: WP06
 title: Frontend — Room Layout, Album Art & Now Playing Controls
-lane: "doing"
+lane: "planned"
 dependencies:
 - WP04
 base_branch: 001-thumpin-mvp-WP04
@@ -19,8 +19,9 @@ phase: Phase 2 - User Stories
 assignee: ''
 agent: "claude"
 shell_pid: "82135"
-review_status: ''
-reviewed_by: ''
+review_status: "has_feedback"
+reviewed_by: "Harjun751"
+review_feedback_file: "/tmp/spec-kitty-review-feedback-WP06.md"
 history:
 - timestamp: '2026-03-27T02:41:36Z'
   lane: planned
@@ -47,9 +48,54 @@ requirement_refs:
 
 ## Review Feedback
 
-*[This section is empty initially.]*
+**Reviewed by**: Harjun751
+**Status**: ❌ Changes Requested
+**Date**: 2026-03-27
+**Feedback file**: `/tmp/spec-kitty-review-feedback-WP06.md`
+
+## Review Feedback for WP06
+
+### Bug: Prefetched audio element loses `ended` listener on swap
+
+**File**: `frontend/src/composables/useAudio.ts`
+
+**Problem**: When `loadTrack()` swaps in a prefetched `Audio` element, the new `audioEl` was created by `prefetch()` via `new Audio()` — without the `ended` event listener. After the swap, when the track finishes playing, `onEnded()` (which calls `ws.sendTrackEnded()`) is never called. This breaks queue auto-advance for every track that follows a prefetched one.
+
+**Reproduction path**:
+1. Room has Track A playing
+2. Server sends `prefetch` for Track B → `prefetchEl` created via `new Audio()` (no ended listener)
+3. Track A's `audioEl` (has ended listener) fires → `sendTrackEnded()` → server moves to Track B
+4. `track_changed` arrives → `loadTrack(streamB)` swaps `prefetchEl` in as new `audioEl`
+5. Track B plays to completion — no `ended` event reaches `onEnded()` → queue stalls permanently
+
+**Fix**: Add the ended listener to the prefetch element, or re-attach it after the swap. Simplest fix is to call `_createAudio()` logic when creating prefetch elements, e.g.:
+
+```typescript
+function prefetch(streamUrl: string) {
+  if (prefetchEl) {
+    prefetchEl.src = ''
+  }
+  prefetchEl = _createAudio()  // Use _createAudio() instead of new Audio()
+  prefetchEl.preload = 'auto'
+  prefetchEl.src = streamUrl
+  console.log('[Audio] Pre-fetching next track')
+}
+```
+
+This ensures the ended listener is always present regardless of which element becomes `audioEl`.
 
 ---
+
+### Everything else looks good
+
+- All components pixel-match the Figma designs (sizes, colors, fonts, shadows)
+- `useWebSocket` correctly handles all server message types and protocol (wss/ws)
+- `sendQueueAdd` sends all required track fields
+- Mid-track join logic (`watch(positionMs, ..., { once: true })`) is correct
+- Autoplay unblock overlay is correctly wired
+- Tab stubs with named slots for WP07/WP08 are correctly structured
+- RAF position tracking, cleanup, and seekTo implementations are solid
+
 
 ## Objectives & Success Criteria
 
@@ -333,3 +379,4 @@ requirement_refs:
 - 2026-03-27T04:04:48Z – claude-wp06 – shell_pid=75460 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T04:37:55Z – claude-wp06 – shell_pid=75460 – lane=for_review – Ready for review: Room layout with album art, track info, now playing bar with progress, WebSocket and audio composables, MusicRoom page with tab stubs for WP07/WP08
 - 2026-03-27T04:37:58Z – claude – shell_pid=82135 – lane=doing – Started review via workflow command
+- 2026-03-27T04:39:49Z – claude – shell_pid=82135 – lane=planned – Moved to planned
