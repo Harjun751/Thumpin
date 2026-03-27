@@ -87,11 +87,11 @@
 **Estimated Size**: ~400 lines
 
 ### Included Subtasks
-- [ ] T012 Create BaseConnector abstract class with `search()` and `get_stream_url()` methods
-- [ ] T013 Implement YouTube connector in `backend/app/connectors/youtube/`
-- [ ] T014 [P] Implement SoundCloud connector in `backend/app/connectors/soundcloud/`
-- [ ] T015 Create ConnectorRegistry that aggregates search results across all connectors
-- [ ] T016 Create search REST endpoint: GET `/api/search?q={query}&limit={limit}`
+- [x] T012 Create BaseConnector abstract class with `search()` and `get_stream_url()` methods
+- [x] T013 Implement YouTube connector in `backend/app/connectors/youtube/`
+- [x] T014 [P] Implement SoundCloud connector in `backend/app/connectors/soundcloud/`
+- [x] T015 Create ConnectorRegistry that aggregates search results across all connectors
+- [x] T016 Create search REST endpoint: GET `/api/search?q={query}&limit={limit}`
 
 ### Implementation Notes
 - yt-dlp search: `ytsearch10:{query}` for YouTube, `scsearch10:{query}` for SoundCloud
