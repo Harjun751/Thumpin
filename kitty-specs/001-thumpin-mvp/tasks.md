@@ -19,12 +19,12 @@
 **Estimated Size**: ~350 lines
 
 ### Included Subtasks
-- [ ] T001 Create monorepo directory structure (`backend/`, `frontend/`, root configs)
-- [ ] T002 Initialize FastAPI backend with uvicorn, CORS middleware, health endpoint
-- [ ] T003 Initialize Vue 3 frontend with Vite, TypeScript, Vue Router
-- [ ] T004 [P] Create backend Dockerfile (Python 3.11+, yt-dlp dependency)
-- [ ] T005 [P] Create frontend Dockerfile (node build + nginx serve)
-- [ ] T006 Create docker-compose.yml orchestrating frontend + backend with nginx proxy
+- [x] T001 Create monorepo directory structure (`backend/`, `frontend/`, root configs)
+- [x] T002 Initialize FastAPI backend with uvicorn, CORS middleware, health endpoint
+- [x] T003 Initialize Vue 3 frontend with Vite, TypeScript, Vue Router
+- [x] T004 [P] Create backend Dockerfile (Python 3.11+, yt-dlp dependency)
+- [x] T005 [P] Create frontend Dockerfile (node build + nginx serve)
+- [x] T006 Create docker-compose.yml orchestrating frontend + backend with nginx proxy
 
 ### Implementation Notes
 - Backend: `pip install fastapi uvicorn yt-dlp pydantic`
