@@ -1,7 +1,7 @@
 ---
 work_package_id: WP02
 title: Room Management & In-Memory State
-lane: "doing"
+lane: "for_review"
 dependencies: [WP01]
 base_branch: 001-thumpin-mvp-WP01
 base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
@@ -223,3 +223,4 @@ requirement_refs:
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T03:36:05Z – claude-opus-4-6 – shell_pid=65968 – lane=doing – Assigned agent via workflow command
+- 2026-03-27T03:37:47Z – claude-opus-4-6 – shell_pid=65968 – lane=for_review – Ready for review: Pydantic models, RoomManager with asyncio locks + cleanup, room ID generation, POST/GET /api/rooms endpoints
