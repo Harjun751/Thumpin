@@ -315,11 +315,11 @@
 **Estimated Size**: ~300 lines
 
 ### Included Subtasks
-- [ ] T048 Build Users tab with "Coming Soon" placeholder message
-- [ ] T049 Implement error notification display (toast/banner for track failures, connection issues)
-- [ ] T050 Implement WebSocket reconnection handling (auto-reconnect, rejoin room at current position)
-- [ ] T051 Implement room-not-found handling (redirect to welcome page with error message)
-- [ ] T052 Visual fidelity review — validate all components against Figma design screenshots (colors, sizes, spacing, fonts)
+- [x] T048 Build Users tab with "Coming Soon" placeholder message
+- [x] T049 Implement error notification display (toast/banner for track failures, connection issues)
+- [x] T050 Implement WebSocket reconnection handling (auto-reconnect, rejoin room at current position)
+- [x] T051 Implement room-not-found handling (redirect to welcome page with error message)
+- [x] T052 Visual fidelity review — validate all components against Figma design screenshots (colors, sizes, spacing, fonts)
 
 ### Implementation Notes
 - Users tab: Same tab panel structure, content area shows centered "Coming Soon" text
