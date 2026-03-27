@@ -1,7 +1,7 @@
 ---
 work_package_id: WP04
 title: WebSocket & Playback Sync Engine
-lane: "for_review"
+lane: "doing"
 dependencies:
 - WP02
 base_branch: 001-thumpin-mvp-WP02
@@ -16,8 +16,8 @@ subtasks:
 - T022
 phase: Phase 1 - Foundation
 assignee: ''
-agent: "claude-wp04"
-shell_pid: "71471"
+agent: "claude-reviewer"
+shell_pid: "74733"
 review_status: ''
 reviewed_by: ''
 history:
@@ -322,3 +322,4 @@ requirement_refs:
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T03:51:36Z – claude-wp04 – shell_pid=71471 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T03:58:49Z – claude-wp04 – shell_pid=71471 – lane=for_review – Ready for review: WebSocket endpoint, ConnectionManager, message dispatch, playback sync, pre-caching, error handling. Connector stubs included for branch self-containment.
+- 2026-03-27T04:02:26Z – claude-reviewer – shell_pid=74733 – lane=doing – Started review via workflow command
