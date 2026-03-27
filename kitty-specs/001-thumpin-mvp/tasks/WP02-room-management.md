@@ -1,8 +1,11 @@
 ---
 work_package_id: WP02
 title: Room Management & In-Memory State
-lane: planned
+lane: "doing"
 dependencies: [WP01]
+base_branch: 001-thumpin-mvp-WP01
+base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
+created_at: '2026-03-27T03:36:05.415059+00:00'
 subtasks:
 - T007
 - T008
@@ -12,7 +15,7 @@ subtasks:
 phase: Phase 1 - Foundation
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "65968"
 review_status: ''
 reviewed_by: ''
 history:
