@@ -1,8 +1,11 @@
 ---
 work_package_id: WP03
 title: Connector Interface & Implementations
-lane: planned
+lane: "doing"
 dependencies: [WP01]
+base_branch: 001-thumpin-mvp-WP01
+base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
+created_at: '2026-03-27T03:44:11.144474+00:00'
 subtasks:
 - T012
 - T013
@@ -12,7 +15,7 @@ subtasks:
 phase: Phase 1 - Foundation
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "69072"
 review_status: ''
 reviewed_by: ''
 history:
