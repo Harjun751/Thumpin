@@ -1,7 +1,7 @@
 ---
 work_package_id: WP03
 title: Connector Interface & Implementations
-lane: "for_review"
+lane: "doing"
 dependencies: [WP01]
 base_branch: 001-thumpin-mvp-WP01
 base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
@@ -15,7 +15,7 @@ subtasks:
 phase: Phase 1 - Foundation
 assignee: ''
 agent: "claude-opus-4-6"
-shell_pid: "69072"
+shell_pid: "70698"
 review_status: ''
 reviewed_by: ''
 history:
@@ -269,3 +269,4 @@ requirement_refs:
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T03:44:11Z – claude-opus-4-6 – shell_pid=69072 – lane=doing – Assigned agent via workflow command
 - 2026-03-27T03:48:30Z – claude-opus-4-6 – shell_pid=69072 – lane=for_review – Ready for review: BaseConnector, YouTube + SoundCloud via yt-dlp with async executor + timeouts, ConnectorRegistry with parallel gather + fault tolerance, GET /api/search endpoint
+- 2026-03-27T03:49:33Z – claude-opus-4-6 – shell_pid=70698 – lane=doing – Started review via workflow command
