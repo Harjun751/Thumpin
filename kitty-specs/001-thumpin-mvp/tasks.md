@@ -242,11 +242,11 @@
 **Estimated Size**: ~350 lines
 
 ### Included Subtasks
-- [ ] T037 Build TabPanel component (Queue / Search / Users tab headers, active tab highlighting)
-- [ ] T038 Build Queue tab content (scrollable list of queue items)
-- [ ] T039 Build TrackInfoQueueVariant component (thumbnail, title, album, artist, red remove button)
-- [ ] T040 Implement queue remove functionality (click remove → send queue_remove via WebSocket)
-- [ ] T041 Implement queue reorder functionality (drag-and-drop or move buttons → send queue_reorder via WebSocket)
+- [x] T037 Build TabPanel component (Queue / Search / Users tab headers, active tab highlighting)
+- [x] T038 Build Queue tab content (scrollable list of queue items)
+- [x] T039 Build TrackInfoQueueVariant component (thumbnail, title, album, artist, red remove button)
+- [x] T040 Implement queue remove functionality (click remove → send queue_remove via WebSocket)
+- [x] T041 Implement queue reorder functionality (drag-and-drop or move buttons → send queue_reorder via WebSocket)
 
 ### Implementation Notes
 - Tab panel: 550px wide per Figma, white background, tab headers at top
