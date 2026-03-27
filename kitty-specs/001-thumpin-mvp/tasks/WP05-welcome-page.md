@@ -1,7 +1,7 @@
 ---
 work_package_id: WP05
 title: Frontend — Welcome Page
-lane: "doing"
+lane: "for_review"
 dependencies: [WP01]
 base_branch: 001-thumpin-mvp-WP01
 base_commit: 737bbd815490ac6aa08abd61f1cf3347a1fa2083
@@ -233,3 +233,4 @@ requirement_refs:
 
 - 2026-03-27T02:41:36Z – system – lane=planned – Prompt created.
 - 2026-03-27T03:58:53Z – claude-wp05 – shell_pid=73648 – lane=doing – Assigned agent via workflow command
+- 2026-03-27T04:02:23Z – claude-wp05 – shell_pid=73648 – lane=for_review – Ready for review: WelcomePage with exact Figma sizing (headings 70px Sarpanch 900, input 332x60 #474747, Public button 234x104 #c084fc), AppHeader with boombox SVG + logo text, api.ts service, background.png tiled texture, error handling for all states.
