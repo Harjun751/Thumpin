@@ -1,9 +1,12 @@
 ---
 work_package_id: WP06
 title: Frontend — Room Layout, Album Art & Now Playing Controls
-lane: planned
+lane: "doing"
 dependencies:
 - WP04
+base_branch: 001-thumpin-mvp-WP04
+base_commit: adfda23e78aaa7f6902c5f76e6f922fbf35c154b
+created_at: '2026-03-27T04:04:48.024519+00:00'
 subtasks:
 - T030
 - T031
@@ -15,7 +18,7 @@ subtasks:
 phase: Phase 2 - User Stories
 assignee: ''
 agent: ''
-shell_pid: ''
+shell_pid: "75460"
 review_status: ''
 reviewed_by: ''
 history:
