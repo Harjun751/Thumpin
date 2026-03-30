@@ -11,7 +11,7 @@
         :track="track"
         :index="index"
         @remove="$emit('remove', $event)"
-        @move="handleMove(track.id, index, $event)"
+        @move="(tid, ni) => handleMove(tid, index, ni)"
       />
     </div>
   </div>

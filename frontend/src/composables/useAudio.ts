@@ -7,7 +7,6 @@ export function useAudio(onEnded: () => void) {
   let audioEl: HTMLAudioElement | null = null
   let prefetchEl: HTMLAudioElement | null = null
   let rafId: number | null = null
-  let playingStreamUrl: string | null = null
 
   function _createAudio(): HTMLAudioElement {
     const el = new Audio()
@@ -57,7 +56,6 @@ export function useAudio(onEnded: () => void) {
     }
 
     audioEl.currentTime = startPositionMs / 1000
-    playingStreamUrl = streamUrl
 
     audioEl.play().then(() => {
       _startTracking()
@@ -120,7 +118,6 @@ export function useAudio(onEnded: () => void) {
       prefetchEl.src = ''
       prefetchEl = null
     }
-    playingStreamUrl = null
     console.log('[Audio] Cleaned up')
   }
 
